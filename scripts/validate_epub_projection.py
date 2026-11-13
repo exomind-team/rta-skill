@@ -392,15 +392,37 @@ def __check_uncertainties(
     '''Check each current uncertainty locator, appendix section, and visible count label.'''
     uncertainty_rows = [row for row in records if row.get('record_type') == UNCERTAINTY_RECORD]
     locators_by_document: dict[str, set[str]] = {}
-    seen_uncertainty_ids: set[str] = set()
+    seen_scoped_uncertainty_ids: set[tuple[tuple[str, ...], str]] = set()
+    source_scopes_by_short_id: dict[str, set[tuple[str, ...]]] = {}
     seen_uncertainty_locators: set[tuple[str, str]] = set()
     for row in uncertainty_rows:
         locator = row.get('source_locator')
         uncertainty_id = row.get('uncertainty_id', '')
         if isinstance(uncertainty_id, str) and uncertainty_id:
-            if uncertainty_id in seen_uncertainty_ids:
-                errors.append({'code': 'duplicate_uncertainty_id', 'member': 'agent-readable-current.jsonl', 'detail': uncertainty_id})
-            seen_uncertainty_ids.add(uncertainty_id)
+            raw_scope = row.get('source_ids')
+            if isinstance(raw_scope, str):
+                source_scope = (raw_scope,) if raw_scope else ()
+            elif isinstance(raw_scope, (list, tuple, set)):
+                source_scope = tuple(sorted({value for value in raw_scope if isinstance(value, str) and value}))
+            else:
+                source_scope = ()
+            if not source_scope:
+                source_id = row.get('source_id')
+                if isinstance(source_id, str) and source_id:
+                    source_scope = (source_id,)
+            if not source_scope and isinstance(locator, str) and '#' in locator:
+                source_scope = (locator.split('#', 1)[0],)
+            if not source_scope:
+                source_scope = ('__unscoped__',)
+            scoped_id = (source_scope, uncertainty_id)
+            if scoped_id in seen_scoped_uncertainty_ids:
+                errors.append({
+                    'code': 'duplicate_uncertainty_id',
+                    'member': 'agent-readable-current.jsonl',
+                    'detail': f'{uncertainty_id} in source scope {list(source_scope)}',
+                })
+            seen_scoped_uncertainty_ids.add(scoped_id)
+            source_scopes_by_short_id.setdefault(uncertainty_id, set()).add(source_scope)
         if not isinstance(locator, str) or '#' not in locator:
             errors.append({'code': 'uncertainty_missing_source_locator', 'member': 'agent-readable-current.jsonl', 'detail': str(uncertainty_id)})
             continue
@@ -431,6 +453,10 @@ def __check_uncertainties(
             errors.append({'code': 'uncertainty_record_empty', 'member': 'agent-readable-current.jsonl', 'detail': str(uncertainty_id)})
         locators_by_document.setdefault(document, set()).add(fragment)
 
+    short_ids_reused_across_sources = sum(
+        1 for scopes in source_scopes_by_short_id.values() if len(scopes) > 1
+    )
+
     appendix_sections: dict[str, set[str]] = {}
     for document, root in documents.items():
         for node in root.iter():
@@ -452,6 +478,7 @@ def __check_uncertainties(
         'agent_uncertainty_records': len(uncertainty_rows),
         'appendix_uncertainty_sections': sum(len(values) for values in appendix_sections.values()),
         'appendix_documents': len(appendix_sections),
+        'short_uncertainty_ids_reused_across_source_scopes': short_ids_reused_across_sources,
     }
 
 
@@ -614,7 +641,7 @@ def validate_epub_projection(
         'checks': {
             'zip_crc_and_mimetype': not any(item['code'] in {'epub_crc_error', 'epub_mimetype_order_or_compression', 'epub_mimetype_payload', 'epub_unreadable'} for item in errors),
             'body_figure_projection': None if not supported_projection_contract else not any(item['code'].startswith(('body_figure_', 'agent_figure_', 'xhtml_body_figure_', 'duplicate_agent_figure_id', 'duplicate_xhtml_figure_id')) for item in errors),
-            'uncertainty_targets_and_counts': None if not supported_projection_contract else not any(item['code'].startswith(('uncertainty_',)) for item in errors),
+            'uncertainty_targets_and_counts': None if not supported_projection_contract else not any(item['code'].startswith(('uncertainty_',)) or item['code'] == 'duplicate_uncertainty_id' for item in errors),
             'page_atlas_bindings': page_atlas_manifest_path is not None and not any(item['code'].startswith(('atlas_',)) for item in errors),
         },
         'counts': {**figure_counts, **uncertainty_counts, **atlas_counts, 'parsed_xml_documents': len(documents)},

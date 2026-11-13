@@ -9,7 +9,7 @@ description: >
   file management or a summary when a complete source-equivalent edition is wanted.
 metadata:
   short-description: Read and trace source-grounded learning publications
-  revision: "2026-10-29-reader-feedback-and-scoped-repair"
+  revision: "2026-11-13-source-scoped-projection"
 ---
 
 # RTA — Read and Trace Anything
@@ -94,7 +94,9 @@ debugging history in the private workspace. An attributed older-course supplemen
 retained in the current book is current content, not superseded draft history.
 Resolve each uncertainty reference through the actual EPUB href/locator within
 its volume and source scope; never join records through a volume-global bare-ID
-map. Require one current record per body reference, a real target, nonempty
+map. The projection validator checks uncertainty ID uniqueness per source scope,
+then verifies every actual document/fragment target; the same short ID may recur
+for a different source. Require one current record per body reference, a real target, nonempty
 explanatory content, and no unreferenced aliases. If the current format exposes
 a target_found field, derive it from the actual file/fragment lookup. Validate
 the format's current contract rather than assuming one JSONL schema.
