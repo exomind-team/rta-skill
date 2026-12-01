@@ -100,6 +100,24 @@ Keep real course glossaries and transcripts outside the reusable skill. The
 synthetic `tests/test_normalize_epub_terms.py` checks implementation behavior, not
 whether a terminology rule was appropriate for a particular course.
 
+## Projection and optional atlas checks
+
+The bundled `validate_epub_projection.py` takes an EPUB and current Agent JSONL.
+The page-atlas manifest is optional; when omitted, the report carries a
+`page_atlas_manifest_not_supplied` warning. With no other errors, a supported
+projection can therefore be `PASS_WITH_WARNINGS`, while a paragraph-only or
+other-schema export returns `NOT_APPLICABLE_SCHEMA`; both exits are zero. Any
+error still makes the status `FAIL` and the exit nonzero. A zero exit is not an
+acceptance result. Check supported root-level record types, package-path
+conventions, per-check fields and warnings before relying on a result. A
+projection containing one supported root record is treated as supported even when
+other records are ignored, so a pass for those records does not cover every
+visible paragraph. A paragraph-only projection needs a matching, full comparison
+of source units, emitted body text, order and actual document/fragment targets.
+Record package integrity and atlas coverage independently. A missing required
+atlas remains a coverage gap; an edition with no atlas in scope needs no invented
+manifest.
+
 ## Actual delivery boundary
 
 Validate the actual package and inspect the target reader. A browser or synthetic

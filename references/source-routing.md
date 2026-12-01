@@ -10,7 +10,8 @@ qualifications and references, not just extracted body text.
 
 | Available material | Relevant action | Preserve and check |
 |---|---|---|
-| Usable transcript plus recording | Freeze the named transcript; use media to resolve actual risks and visual needs | Transcript producer, IDs, source times and their uncertainty; speaker ownership |
+| Usable transcript only | Freeze it and build the requested transcript-scoped edition. Retain consequential uncertain spans and prepare focused source questions | Producer if known, source identity, paragraph/segment locator, timestamp semantics and acoustic checks still open |
+| Usable transcript plus recording | Freeze the named transcript; use media to resolve actual risks and visual needs within scope | Transcript producer, IDs, source times and their uncertainty; speaker ownership |
 | Recording without usable text | Use a bounded local ASR pilot, then batch only when justified | Raw candidate, model/configuration, timestamps, speaker limits and unresolved words |
 | Born-digital PDF / Word / authored text | Extract structure and images; compare the emitted text against the source | Reading order, headings, tables, formulas, footnotes, captions and page locators |
 | Scanned PDF / scanned pages | OCR the relevant pages with an available engine, then check text against page images | Page IDs, OCR origin, layout/column order, low-confidence spans and diagram relationships |

@@ -1,6 +1,6 @@
 # PPT atlases, video figures, and date evidence
 
-Load this reference when a course has PPTX files, video-derived illustrations, OCR/ASR date clues, or a requirement to preserve every source page. Source page retention and selected body illustrations solve different problems: do both when requested.
+Use this reference for available slide/video evidence, investigation of date clues, or requested page retention. A spoken reference to a slide gives a candidate locator. With transcript-only scope, keep that reference; mark a local visual gap when it affects understanding. If the missing state is required for a procedure, limit the follow-along claim and name the needed source. Build a complete atlas when requested; select inline states by teaching purpose. Source page retention and selected body illustrations solve different problems: do both when requested.
 
 ## Establish PPTX identity and geometry
 
@@ -16,7 +16,7 @@ Every atlas entry must visibly show its time status in the normal reading flow, 
 
 ## Video-derived figures
 
-Use the pinned local `deck-extract` wrapper described in the main skill to find candidate frames, then inspect the contact sheet, reject duplicates/transitions, and verify each retained frame against the source video and nearby transcript. Preserve the raw frame, detection index, source video hash, and candidate timestamp. Group successive animation states only when they form one teaching unit; retain each constituent image and label. Do not promote a sampled timestamp into a slide onset or visible interval without direct playback verification.
+Use the candidate-extraction route in [production workflow](production-workflow.md). Inspect the contact sheet, reject duplicates and transitions, and verify each retained frame against the source video and nearby transcript. Preserve the raw frame, detection index, source video hash and candidate timestamp. Group successive animation states only when they form one teaching unit; retain each constituent image and label. Establish an onset or visible interval by direct playback verification.
 
 ## Recording-date candidates
 

@@ -137,6 +137,15 @@ class ValidateEpubProjectionTests(unittest.TestCase):
         self.assertEqual(result['counts']['atlas_pages_in_xhtml'], 1)
         self.assertTrue(result['checks']['page_atlas_bindings'])
 
+    def test_supported_projection_without_atlas_warns_but_binds_body(self) -> None:
+        self.__build_epub()
+        result = validator.validate_epub_projection(self.epub, self.agent_jsonl)
+        self.assertEqual(result['status'], 'PASS_WITH_WARNINGS')
+        self.assertIn('page_atlas_manifest_not_supplied', {item['code'] for item in result['warnings']})
+        self.assertFalse(result['checks']['page_atlas_bindings'])
+        self.assertTrue(result['checks']['body_figure_projection'])
+        self.assertTrue(result['checks']['uncertainty_targets_and_counts'])
+
     def test_figure_source_unit_mismatch_fails(self) -> None:
         self.__build_epub()
         with zipfile.ZipFile(self.epub) as source:

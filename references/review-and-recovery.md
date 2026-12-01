@@ -37,7 +37,7 @@ An illustrative private record (field names may follow the project's existing sc
 }
 ```
 
-Use real digests in project records; the illustrative strings above are not validation values. A passed check is scoped, not a certificate that the entire course is complete.
+Use real artifact identities in project records; the illustrative strings above are not validation values. For each material claim, give the artifact, units, method, observed result and remaining limit. For example: all emitted paragraphs matched the supplied transcript; audio accuracy is unknown. The book opened in one named engine and layout; target-device behavior and book-only learning are untested. Claim reading equivalence only for the scope actually reviewed for content and, when relevant, practical use. A passed check is scoped, not a certificate that the entire course is complete.
 
 ## Invalidate only affected checks
 
@@ -99,11 +99,11 @@ Before cleanup, distinguish sources, current deliverables, minimal reproduction/
 ## After-delivery feedback
 
 When a reader reports an issue after delivery, use
-[`reader-feedback-and-maintenance.md`](reader-feedback-and-maintenance.md). Keep
-the report tied to the exact EPUB hash and locator, then invalidate only the
-dependent checks. A package-scope pass or metadata label is not a semantic or
-reader-experience pass. Keep real feedback private and add only generic synthetic
-regression cases to this Skill.
+[reader feedback and maintenance](reader-feedback-and-maintenance.md). Bind the
+report to the actual edition and format-native locator, then invalidate only
+dependent checks. Keep package, meaning and reader experience conclusions
+separate. Keep real feedback private and add only generic synthetic regression
+cases to this Skill.
 
 ## Release assertions and limits
 

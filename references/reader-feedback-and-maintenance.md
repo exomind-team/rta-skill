@@ -26,12 +26,12 @@ These dispositions are project-note values, not a global issue tracker schema.
 
 ## Follow the smallest traceable repair path
 
-1. **Bind the report.** Identify the exact edition and EPUB SHA-256, then locate the chapter, EPUB href/fragment, source-unit ID, or figure. For a display issue, note the reader/version/theme only when known. If the target edition or location is unclear, ask only for the missing locator.
+1. **Bind the report.** Identify the delivered edition and a locator the reader can supply. For an EPUB, bind the file hash and chapter, href or fragment when available. For another format use its immutable revision or digest and native section, page or source-unit locator. For a display issue record the reader/version/theme if known. Resolve missing evidence from the project before asking for the minimum missing detail.
 2. **Keep feedback separate from source evidence.** Preserve the reader's report in the private project note. Do not paste private feedback, personal history, course excerpts, or real identifiers into public Skill fixtures.
 3. **Classify and reproduce.** Distinguish a content claim from a reader experience or preference. Reproduce against the named edition where possible. If it cannot be reproduced, say so and keep the cause unresolved.
 4. **Return to the source when meaning is at issue.** Check whether the requested change is supported by the recording, transcript, slide, or authored source. A sampled frame supports a visible state at that sample; it does not establish the action between samples. A user-provided correction is a candidate until its source and intended editorial scope are understood.
 5. **Limit the repair.** Preserve the previous publication. Revise only affected source records, prose, figures, style, or navigation. If the current edition has a project manifest, use its dependency bindings to invalidate only affected checks.
-6. **Check the new candidate.** Run the validators required by the change and bind results to the new EPUB hash. Use `scripts/rta_scope_diff.py` with an explicit allowlist to detect unrelated ZIP-member changes:
+6. **Check the new candidate.** Run the validators required by the change, binding checks to the new artifact identity for its actual format. For an EPUB, `scripts/rta_scope_diff.py` with an explicit allowlist can detect unrelated ZIP-member changes:
 
    ```bash
    python scripts/rta_scope_diff.py --before prior.epub --after candidate.epub --policy project-local-allowed-changes.json
@@ -46,18 +46,22 @@ facts; do not create a second dashboard or make readers fill out a mandatory for
 If a project-local note is useful, record only what applies:
 
 ```text
-Edition and EPUB SHA-256:
-Target unit / EPUB locator:
+Edition and format-native identity (EPUB SHA-256 or other digest/revision):
+Target unit / format-native locator:
 Feedback category and observed effect:
 Source check or reader environment:
 Disposition and changed scope:
 Checks rerun and their scope:
-New candidate SHA-256:
+New candidate identity:
 Remaining uncertainty / reader confirmation:
 ```
 
+The template names the EPUB form; for another delivery format, use its native
+identity and locator.
+
 ## Synthetic end-to-end example
 
+This example uses an EPUB; another format would bind its own revision or digest.
 A reader reports that inserted text is hard to distinguish because their reader
 does not preserve the EPUB's color styling. The report is bound to the exact EPUB
 hash and paragraph anchor. The editor confirms that the wording and original-to-edit
